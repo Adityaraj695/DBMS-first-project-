@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relief Atlas</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for the analytics chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Phosphor Icons for elegant UI icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">R</div>
+                <span>Relief Atlas</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#disasters">Disasters</a></li>
+                <li><a href="#shelters">Shelters</a></li>
+                <li><a href="#donations">Donations</a></li>
+                <li><a href="#reports">Reports</a></li>
+                <li id="nav-user-info" style="color: var(--text-light); font-weight: 500; display: flex; align-items: center; gap: 6px;"><i class="ph ph-user-circle"></i><span id="nav-username"></span></li>
+                <li><a href="#" onclick="logout(); return false;" style="color: var(--text-light);"><i class="ph ph-sign-out"></i> Sign Out</a></li>
+            </ul>
+            <a href="#" onclick="openDonateModal(); return false;" class="btn-primary">Contribute <i class="ph ph-arrow-up-right"></i></a>
+        </nav>
+
+        <div class="hero-content">
+            <div class="badge">
+                <span class="dot"></span> LIVE OPERATIONAL VIEW
+            </div>
+            <h1>A clearer picture of every crisis, in one calm place.</h1>
+            <p>Relief Atlas brings together disaster events, shelter capacity, donations, and aid distribution — so responders, donors, and the public can act on the same truth.</p>
+        </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <section class="stats-bar">
+        <div class="stat-card">
+            <h2 id="stat-disasters">—</h2>
+            <p>Active disasters</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="stat-population">—</h2>
+            <p>People affected</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="stat-occupancy">—</h2>
+            <p>Shelter occupancy</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="stat-shelters">—</h2>
+            <p>Shelters active</p>
+        </div>
+    </section>
+
+    <!-- DISASTER EVENTS SECTION -->
+    <section id="disasters" class="section">
+        <div class="section-header">
+            <div class="section-title">
+                <span class="subheading">ACTIVE SITUATION</span>
+                <h2>Disaster events</h2>
+                <p>Curated, verified incidents across regions. Filter by hazard type or severity to focus the view.</p>
+            </div>
+            <div class="events-count"><strong id="events-count">—</strong> events shown</div>
+        </div>
+
+        <div class="filters">
+            <div class="search-box">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" placeholder="Search by location, title, or region...">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Flood</button>
+                <button class="filter-btn">Earthquake</button>
+                <button class="filter-btn">Fire</button>
+                <button class="filter-btn">Cyclone</button>
+                <button class="filter-btn">Landslide</button>
+                <button class="filter-btn">Drought</button>
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Low</button>
+                <button class="filter-btn">Moderate</button>
+                <button class="filter-btn">High</button>
+                <button class="filter-btn">Critical</button>
+            </div>
+        </div>
+
+        <div id="disaster-grid" class="grid disaster-grid">
+            <p class="grid-empty">Loading disasters…</p>
+        </div>
+    </section>
+
+    <!-- SHELTER NETWORK SECTION -->
+    <section class="section bg-light">
+        <div class="section-header">
+            <div class="section-title">
+                <span class="subheading">CAPACITY</span>
+                <h2>Shelter network</h2>
+                <p>Live occupancy and resources across registered shelters in the relief network.</p>
+            </div>
+        </div>
+
+        <div id="shelter-grid" class="grid shelter-grid">
+            <p class="grid-empty">Loading shelters…</p>
+        </div>
+    </section>
+
+    <!-- REPORTS & ANALYTICS SECTION -->
+    <section id="reports" class="section bg-light section-bottom">
+        <div class="section-header">
+            <div class="section-title">
+                <span class="subheading">LAST 7 DAYS</span>
+                <h2>Reports & analytics</h2>
+                <p>A weekly view of incidents, contributions, and aid delivered into the field.</p>
+            </div>
+        </div>
+
+        <div class="analytics-grid">
+            <div class="chart-container card">
+                <div class="chart-header">
+                    <h3>Activity trend</h3>
+                    <div class="legend">
+                        <span><div class="dot chart-disasters"></div> Disasters</span>
+                        <span><div class="dot chart-donations"></div> Donations</span>
+                        <span><div class="dot chart-relief"></div> Relief</span>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="donations-container card">
+                <div class="donations-header">
+                    <div class="icon-circle orange-light"><i class="ph ph-hands-clapping"></i></div>
+                    <h3>Recent donations</h3>
+                </div>
+                <ul class="donation-list">
+                    <li>
+                        <div class="donation-info">
+                            <strong>Helios Foundation</strong>
+                            <span>MONEY · 2025-04-23</span>
+                        </div>
+                        <div class="donation-amount green">$250,000</div>
+                    </li>
+                    <li>
+                        <div class="donation-info">
+                            <strong>Anonymous</strong>
+                            <span>MONEY · 2025-04-23</span>
+                        </div>
+                        <div class="donation-amount green">$12,000</div>
+                    </li>
+                    <li>
+                        <div class="donation-info">
+                            <strong>MedSupply Coop</strong>
+                            <span>MEDICAL · 2025-04-22</span>
+                        </div>
+                        <div class="donation-amount">4,200 units</div>
+                    </li>
+                    <li>
+                        <div class="donation-info">
+                            <strong>Northwind Logistics</strong>
+                            <span>WATER · 2025-04-22</span>
+                        </div>
+                        <div class="donation-amount">18,000 L</div>
+                    </li>
+                    <li>
+                        <div class="donation-info">
+                            <strong>Cedar Bakery Network</strong>
+                            <span>FOOD · 2025-04-21</span>
+                        </div>
+                        <div class="donation-amount">9,800 meals</div>
+                    </li>
+                    <li>
+                        <div class="donation-info">
+                            <strong>Civic Volunteers Union</strong>
+                            <span>CLOTHING · 2025-04-20</span>
+                        </div>
+                        <div class="donation-amount">3,100 items</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="log-container card span-full">
+                <div class="log-header">
+                    <div class="icon-circle green-light"><i class="ph ph-package"></i></div>
+                    <h3>Relief distribution log</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>REF</th>
+                                <th>SHELTER</th>
+                                <th>CATEGORY</th>
+                                <th>UNITS</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>DX-501</td>
+                                <td>Guwahati Civic Hall</td>
+                                <td>Hot meals</td>
+                                <td><strong>3,400</strong></td>
+                                <td>2025-04-23</td>
+                            </tr>
+                            <tr>
+                                <td>DX-502</td>
+                                <td>Antananarivo Stadium Annex</td>
+                                <td>Drinking water (L)</td>
+                                <td><strong>12,000</strong></td>
+                                <td>2025-04-23</td>
+                            </tr>
+                            <tr>
+                                <td>DX-503</td>
+                                <td>İzmir Karşıyaka Sports Center</td>
+                                <td>Medical kits</td>
+                                <td><strong>480</strong></td>
+                                <td>2025-04-22</td>
+                            </tr>
+                            <tr>
+                                <td>DX-504</td>
+                                <td>Marsabit Mission School</td>
+                                <td>Nutrition packs</td>
+                                <td><strong>1,600</strong></td>
+                                <td>2025-04-22</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Modal -->
+    <div id="donate-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Make a Contribution</h2>
+                <button onclick="closeDonateModal()" class="modal-close"><i class="ph ph-x"></i></button>
+            </div>
+            <p class="modal-subtitle">Your donation goes directly to active relief operations.</p>
+            <form id="donate-form">
+                <div class="modal-input-group">
+                    <label for="donate-amount">Amount (USD)</label>
+                    <div class="modal-input-icon">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="donate-amount" placeholder="0.00" min="1" step="0.01" required>
+                    </div>
+                </div>
+                <div class="quick-amounts">
+                    <button type="button" onclick="setAmount(10)">$10</button>
+                    <button type="button" onclick="setAmount(50)">$50</button>
+                    <button type="button" onclick="setAmount(100)">$100</button>
+                    <button type="button" onclick="setAmount(500)">$500</button>
+                </div>
+                <div id="donate-msg" class="donate-msg hidden"></div>
+                <button type="submit" id="donate-btn" class="btn-primary w-full-modal">Donate</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

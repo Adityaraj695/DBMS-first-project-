@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Relief Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="login-page">
+
+<div class="login-container">
+
+    <!-- Left Image Panel -->
+    <div class="login-image-panel">
+        <div class="overlay"></div>
+        <div class="panel-content">
+            <h2>Coordinate.<br>Respond.<br>Recover.</h2>
+            <p>Access the unified dashboard for disaster management, aid tracking, and resource allocation.</p>
+        </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="login-form-panel">
+        <div class="login-header">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">R</div>
+                <span>Relief Atlas</span>
+            </a>
+        </div>
+
+        <div class="form-wrapper">
+
+            <!-- Error / Success banner -->
+            <div id="auth-message" class="auth-message hidden"></div>
+
+            <!-- Role Tabs: User | Admin -->
+            <div class="role-tabs">
+                <button class="tab-btn active" data-role="user">
+                    <i class="ph ph-user"></i> Public User
+                </button>
+                <button class="tab-btn" data-role="admin">
+                    <i class="ph ph-shield-check"></i> Admin
+                </button>
+            </div>
+
+            <!-- ══════════════ USER PANEL ══════════════ -->
+            <div id="panel-user" class="role-panel">
+
+                <!-- Sign In / Sign Up inner tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab-btn active" data-panel="user" data-view="signin">Sign In</button>
+                    <button class="auth-tab-btn"        data-panel="user" data-view="signup">Sign Up</button>
+                </div>
+
+                <!-- User Sign In -->
+                <div id="user-signin" class="auth-view active-view">
+                    <p class="subtitle">Welcome back! Sign in to your account.</p>
+                    <form id="user-signin-form" novalidate>
+                        <div class="input-group">
+                            <label for="us-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="ph ph-envelope"></i>
+                                <input type="email" id="us-email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="us-password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="ph ph-lock-key"></i>
+                                <input type="password" id="us-password" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary w-100" id="user-signin-btn">Sign In</button>
+                        <p class="switch-auth">
+                            Don't have an account?
+                            <a href="#" class="auth-tab-link" data-panel="user" data-view="signup">Sign up</a>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- User Sign Up -->
+                <div id="user-signup" class="auth-view">
+                    <p class="subtitle">Create your account to get started.</p>
+                    <form id="user-signup-form" novalidate>
+                        <div class="input-group">
+                            <label for="up-name">Full Name</label>
+                            <div class="input-with-icon">
+                                <i class="ph ph-user-circle"></i>
+                                <input type="text" id="up-name" placeholder="Your full name" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="up-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="ph ph-envelope"></i>
+                                <input type="email" id="up-email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="up-phone">Phone <span class="optional">(optional)</span></label>
+                            <div class="input-with-icon">
+                                <i class="ph ph-phone"></i>
+                                <input type="tel" id="up-phone" placeholder="+1 555 000 0000">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="up-password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="ph ph-lock-key"></i>
+                                <input type="password" id="up-password" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary w-100" id="user-signup-btn">Create Account</button>
+                        <p class="switch-auth">
+                            Already have an account?
+                            <a href="#" class="auth-tab-link" data-panel="user" data-view="signin">Sign in</a>
+                        </p>
+                    </form>
+                </div>
+
+            </div><!-- /panel-user -->
+
+            <!-- ══════════════ ADMIN PANEL ══════════════ -->
+            <div id="panel-admin" class="role-panel hidden">
+
+                <h3>Admin Portal</h3>
+                <p class="subtitle">Sign in with your admin credentials. Access is restricted to authorised personnel only.</p>
+
+                <form id="admin-signin-form" novalidate>
+                    <div class="input-group">
+                        <label for="ad-email">Admin Email</label>
+                        <div class="input-with-icon">
+                            <i class="ph ph-identification-badge"></i>
+                            <input type="email" id="ad-email" placeholder="admin@relief.org" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="ad-password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="ph ph-lock-key"></i>
+                            <input type="password" id="ad-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-100 admin-btn" id="admin-signin-btn">
+                        Access Portal <i class="ph ph-arrow-right"></i>
+                    </button>
+                    <p class="security-notice">
+                        <i class="ph ph-lock"></i> Authorised personnel only. All access is logged.
+                    </p>
+                </form>
+
+            </div><!-- /panel-admin -->
+
+        </div><!-- /form-wrapper -->
+    </div><!-- /login-form-panel -->
+</div><!-- /login-container -->
+
+<script src="login.js"></script>
+</body>
+</html>
